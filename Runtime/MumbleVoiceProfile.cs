@@ -9,6 +9,6 @@ public class MumbleVoiceProfile : ScriptableObject
     [Range(0f, 0.1f)] public float jitter = 0.03f;    // imperfeição
     public float tremorHz = 0f;                    // idosos: ~2
     [Range(0f, 0.2f)] public float tremorDepth = 0f;
-    [Range(0.3f, 1f)] public float openness = 1f;  // <0.3 = "boca fechada" (pirata mudo)
+    [Range(0.3f, 1f)] public float openness = 1f;  // <0.3 = "boca fechada"
     public float volume = 0.5f;
 }

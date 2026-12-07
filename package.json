@@ -1,6 +1,6 @@
 {
   "name": "com.luskov.mumble",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "displayName": "Mumble Speech",
   "description": "Fala balbuciada procedural (sem gravações) para caixas de diálogo.",
   "unity": "2021.3",
