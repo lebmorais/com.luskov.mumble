@@ -5,7 +5,7 @@ public class MumbleVoiceProfile : ScriptableObject
 {
     public float basePitch = 120f;                 // Hz (grave = grande/guarda)
     [Range(0.6f, 1.6f)] public float tractScale = 1f; // <1 = tubo menor (feminina/infantil)
-    [Range(0f, 0.5f)] public float breath = 0.08f;
+    [Range(0f, 1f)] public float breath = 0.3f;
     [Range(0f, 0.1f)] public float jitter = 0.03f;    // imperfeição
     public float tremorHz = 0f;                    // idosos: ~2
     [Range(0f, 0.2f)] public float tremorDepth = 0f;

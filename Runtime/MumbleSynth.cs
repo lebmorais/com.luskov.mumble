@@ -35,6 +35,7 @@ public class MumbleSynth : MonoBehaviour
     volatile int triggerId;
     float pitch, vowelF1, vowelF2, vowelF3, tract = 1f, breath, jitter, tremHz, tremDepth, vol = 0.5f;
     float openness = 1f;
+    float noiseLp;
 
     // Estado da audio thread
     int lastTrigger;
@@ -50,7 +51,6 @@ public class MumbleSynth : MonoBehaviour
     /// <summary>Dispara uma vogal (0..5) com um multiplicador de tom.</summary>
     volatile bool stopFlag;
 
-    // (b) nova assinatura; volMul é opcional, então não quebra chamadas antigas
     public void Trigger(int vowel, float pitchMul, MumbleVoiceProfile p, float volMul = 1f)
     {
         pitch = p.basePitch * pitchMul;
@@ -62,7 +62,6 @@ public class MumbleSynth : MonoBehaviour
         triggerId++;
     }
 
-    // (c) método novo
     public void Stop() { stopFlag = true; }
 
     void OnAudioFilterRead(float[] data, int channels)
@@ -99,10 +98,16 @@ public class MumbleSynth : MonoBehaviour
                 phase += pitch * mod / sr;
                 if (phase >= 1f) phase -= 1f;
 
-                float source = phase * 2f - 1f; // dente de serra = "pregas vocais"
-                float voiced = f1.Process(source) + 0.7f * f2.Process(source) + 0.4f * f3.Process(source);
-                float noise = ((float)rng.NextDouble() * 2f - 1f) * breath;
-                s = (voiced * 0.35f + noise) * env * vol * openness;
+                float saw = phase * 2f - 1f; // pregas vocais
+
+                float white = (float)rng.NextDouble() * 2f - 1f;
+                noiseLp += 0.35f * (white - noiseLp);
+                float glottal = 1f - phase;
+                float aspiration = noiseLp * breath * (0.3f + 0.7f * glottal);
+
+                float src = saw + aspiration;
+                float voiced = f1.Process(src) + 0.7f * f2.Process(src) + 0.4f * f3.Process(src);
+                s = voiced * 0.35f * env * vol * openness;
             }
             for (int c = 0; c < channels; c++) data[i + c] = s;
         }
