@@ -1,0 +1,6 @@
+{
+  "name": "Mumble.Runtime",
+  "rootNamespace": "",
+  "references": ["Unity.TextMeshPro"],
+  "autoReferenced": true
+}
