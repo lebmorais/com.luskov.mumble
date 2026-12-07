@@ -73,7 +73,3 @@ typewriter.Finished += () => { };     // evento ao terminar (ou ao pular)
 
 1. Cadastre as chaves e os clips na lista `Sfx List` do `MumbleTypewriter`.
 2. Escreva `{sfx:chave}` no texto, logo antes da letra onde o som deve tocar.
-
-## Licença
-
-Defina a licença do projeto aqui.
